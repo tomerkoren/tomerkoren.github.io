@@ -1,0 +1,580 @@
+preprints:
+  - title: Supervised Learning with Hidden Correspondences
+    authors: [August Chen, Claudio Gentile, Haim Kaplan, Tomer Koren]
+    arxiv: "2612.02241"
+
+  - title: 'Optimistic Hedge in General-Sum Games: Fundamental Limits and Regret Bounds via Temporal Approximation'
+    authors: [Yuval Dagan, Nadav Eisen, Liad Erez, Tomer Koren]
+    arxiv: "2611.07078"
+
+  - title: 'A Few Experts Suffice: Near-Optimal (Private) Online Learning with Limited Subscriptions'
+    authors: [Hilal Asi, Vitaly Feldman, Satyen Kale, Tomer Koren, Mihir Singhal, Kunal Talwar]
+    year: 2026
+    links:
+      pdf: 'https://github.com/sigact-stoc/stoc2027/releases/download/papers-2/1187.pdf'
+
+  - title: 'When Do Gradients Suffice? A Characterization of First-Order Convex Optimization'
+    authors: [Noga Alon, Tomer Koren, Roi Livni, Shay Moran]
+    year: 2026
+    links:
+      pdf: 'https://github.com/sigact-stoc/stoc2027/releases/download/papers-2/1675.pdf'
+
+  - title: 'The Price of Partial Information with Switching Costs: A Complete Characterization for Feedback Graphs'
+    authors: [Nicolò Cesa-Bianchi, Tommaso Cesari, Roberto Colomboni, Emmanuel Esposito, Federico Fusco, Tomer Koren]
+    arxiv: "2606.03851"
+
+  - title: Near-Optimal Last-Iterate Convergence of SGD in the Smooth Interpolation Regime
+    authors: [Matan Schliserman, Tomer Koren]
+    arxiv: "2610.25469"
+
+  - title: 'Gefen: Optimized Stochastic Optimizer'
+    authors: [Nadav Benedek, Tomer Koren, Ohad Fried]
+    arxiv: "2606.13894"
+
+  - title: Convergence and Sample Complexity of First-Order Methods for Agnostic Reinforcement Learning
+    authors: [Uri Sherman, Tomer Koren, Yishay Mansour]
+    extra: 'Preliminary version in [ARLET 2025](https://arlet-workshop.github.io/); also presented at [EWRL 2025](https://euro-workshop-on-reinforcement-learning.github.io/ewrl18/)'
+    arxiv: "2507.04406"
+
+papers:
+  - title: Near-Optimal Decentralized Stochastic Convex Optimization over Networks
+    authors: [Nitai Kluger, Amit Attia, Tomer Koren]
+    venue: NeurIPS 2026
+    status: to appear
+    arxiv: "2606.04757"
+
+  - title: 'Mirror Descent Beyond Euclidean Stability: An Exponential Separation in Initialization Sensitivity'
+    authors: [Shira Vansover-Hager, Matan Schliserman, Ofir Schlisselberg, Tomer Koren]
+    venue: NeurIPS 2026
+    status: to appear
+    arxiv: "2606.11431"
+
+  - title: 'Cost-Aware SGD: Theory and Applications to LLM Policy Optimization'
+    authors: [Clara Mohri, Amir Globerson, Haim Kaplan, Tomer Koren, Yishay Mansour]
+    venue: NeurIPS 2026
+    status: to appear
+    arxiv: "2604.28020"
+
+  - title: Optimal Learning from Label Proportions with General Loss Functions
+    authors: [Lorne Applebaum, Travis Dick, Claudio Gentile, Haim Kaplan, Tomer Koren]
+    venue: ICML 2026
+    arxiv: "2509.15145"
+
+  - title: Learning Rate Annealing Improves Tuning Robustness in Stochastic Optimization
+    authors: [Amit Attia, Tomer Koren]
+    venue: ICML 2026
+    extra: 'Preliminary version in [OPT 2025](https://opt-ml.org/)'
+    arxiv: "2503.09411"
+
+  - title: 'Flat Minima and Generalization: Insights from Stochastic Convex Optimization'
+    authors: [Matan Schliserman, Shira Vansover-Hager, Tomer Koren]
+    venue: ICML 2026
+    extra: 'Oral presentation at [OPT 2025](https://opt-ml.org/)'
+    arxiv: "2511.03548"
+
+  - title: 'Towards Fully Parameter-Free Stochastic Optimization: Grid Search with Self-Bounding Analysis'
+    authors: [Yuheng Zhao, Yu-Hu Yan, Amit Attia, Tomer Koren, Lijun Zhang, Peng Zhao]
+    venue: ICML 2026
+    arxiv: "2604.16888"
+
+  - title: Statistical Learning from Attribution Sets
+    authors: [Lorne Applebaum, Robert Busa-Fekete, August Y. Chen, Claudio Gentile, Tomer Koren, Aryan Mokhtari]
+    venue: COLT 2026
+    arxiv: "2602.06276"
+
+  - title: The Sample Complexity of Multiclass and Sparse Contextual Bandits
+    authors: [Liad Erez, Fan Chen, Alon Cohen, Tomer Koren, Yishay Mansour, Shay Moran, Alexander Rakhlin]
+    venue: COLT 2026
+    arxiv: "2605.29645"
+
+  - title: The Hidden Cost of Approximation in Online Mirror Descent
+    authors: [Ofir Schlisselberg, Uri Sherman, Tomer Koren, Yishay Mansour]
+    venue: COLT 2026
+    arxiv: "2511.22283"
+
+  - title: 'Sample Complexity of Agnostic Multiclass Classification: Natarajan Dimension Strikes Back'
+    authors: [Alon Cohen, Liad Erez, Steve Hanneke, Tomer Koren, Yishay Mansour, Shay Moran, Qian Zhang]
+    venue: STOC 2026
+    arxiv: "2511.12659"
+
+  - title: 'Complexity of Vector-valued Prediction: From Linear Models to Stochastic Convex Optimization'
+    authors: [Matan Schliserman, Tomer Koren]
+    venue: ALT 2026
+    award: Elegant Paper Award
+    arxiv: "2412.04274"
+
+  - title: 'From Continual Learning to SGD and Back: Better Rates for Continual Linear Models'
+    authors: [Itay Evron, Ran Levinstein, Matan Schliserman, Uri Sherman, Tomer Koren, Daniel Soudry, Nathan Srebro]
+    venue: ALT 2026
+    arxiv: "2504.04579"
+
+  - title: Fast Last-Iterate Convergence of SGD in the Smooth Interpolation Regime
+    authors: [Amit Attia, Matan Schliserman, Uri Sherman, Tomer Koren]
+    venue: NeurIPS 2025
+    arxiv: "2507.11274"
+
+  - title: 'From Contextual Combinatorial Semi-Bandits to Bandit List Classification: Improved Sample Complexity with Sparse Rewards'
+    authors: [Liad Erez, Tomer Koren]
+    venue: NeurIPS 2025
+    arxiv: "2502.09257"
+
+  - title: Multiclass Loss Geometry Matters for Generalization of Gradient Descent in Separable Classification
+    authors: [Matan Schliserman, Tomer Koren]
+    venue: NeurIPS 2025
+    arxiv: "2505.22359"
+
+  - title: Optimal Rates in Continual Linear Regression via Increasing Regularization
+    authors: [Ran Levinstein, Amit Attia, Matan Schliserman, Uri Sherman, Tomer Koren, Daniel Soudry, Itay Evron]
+    venue: NeurIPS 2025
+    arxiv: "2506.06501"
+
+  - title: Multiplicative Reweighting for Robust Neural Network Optimization
+    authors: [Noga Bar, Raja Giryes, Tomer Koren]
+    venue: SIAM Journal on Imaging Sciences
+    details: '18(4):2277–2312, 2025'
+    arxiv: "2102.12192"
+    links:
+      journal: 'https://doi.org/10.1137/25M1734816'
+
+  - title: Rapid Overfitting of Multi-Pass SGD in Stochastic Convex Optimization
+    authors: [Shira Vansover-Hager, Tomer Koren, Roi Livni]
+    venue: ICML 2025
+    note: Spotlight
+    arxiv: "2505.08306"
+
+  - title: Convergence of Policy Mirror Descent Beyond Compatible Function Approximation
+    authors: [Uri Sherman, Tomer Koren, Yishay Mansour]
+    venue: ICML 2025
+    arxiv: "2502.11033"
+
+  - title: Faster Stochastic Optimization with Arbitrary Delays via Adaptive Asynchronous Mini-Batching
+    authors: [Amit Attia, Ofir Gaash, Tomer Koren]
+    venue: ICML 2025
+    arxiv: "2408.07503"
+
+  - title: Nearly Optimal Sample Complexity for Learning with Label Proportions
+    authors: [Robert Busa-Fekete, Travis Dick, Claudio Gentile, Haim Kaplan, Tomer Koren, Uri Stemmer]
+    venue: ICML 2025
+    arxiv: "2505.05355"
+
+  - title: Dueling Convex Optimization with General Preferences
+    authors: [Aadirupa Saha, Tomer Koren, Yishay Mansour]
+    venue: ICML 2025
+    arxiv: "2210.02562"
+
+  - title: Locally Optimal Descent for Dynamic Stepsize Scheduling
+    authors: [Gilad Yehudai, Alon Cohen, Amit Daniely, Yoel Drori, Tomer Koren, Mariano Schain]
+    venue: AISTATS 2025
+    arxiv: "2311.13877"
+
+  - title: 'The Dimension Strikes Back with Gradients: Generalization of Gradient Methods in Stochastic Convex Optimization'
+    authors: [Matan Schliserman, Uri Sherman, Tomer Koren]
+    venue: ALT 2025
+    award: Outstanding Paper Award
+    extra: 'Oral presentation at [OPT 2024](https://opt-ml.org/)'
+    arxiv: "2401.12058"
+
+  - title: Fast Rates for Bandit PAC Multiclass Classification
+    authors: [Liad Erez, Alon Cohen, Tomer Koren, Yishay Mansour, Shay Moran]
+    venue: NeurIPS 2024
+    arxiv: "2406.12406"
+
+  - title: Private Online Learning via Lazy Algorithms
+    authors: [Hilal Asi, Tomer Koren, Daogao Liu, Kunal Talwar]
+    venue: NeurIPS 2024
+    arxiv: "2406.03620"
+
+  - title: Rate-Optimal Policy Optimization for Linear Markov Decision Processes
+    authors: [Uri Sherman, Alon Cohen, Tomer Koren, Yishay Mansour]
+    venue: ICML 2024
+    note: Oral
+    extra: 'Also presented at [EWRL 2024](https://ewrl-org.github.io/EWRL17/)'
+    arxiv: "2308.14642"
+
+  - title: How Free is Parameter-Free Stochastic Optimization?
+    authors: [Amit Attia, Tomer Koren]
+    venue: ICML 2024
+    note: Spotlight
+    arxiv: "2402.03126"
+
+  - title: The Real Price of Bandit Information in Multiclass Classification
+    authors: [Liad Erez, Alon Cohen, Tomer Koren, Yishay Mansour, Shay Moran]
+    venue: COLT 2024
+    arxiv: "2405.10027"
+
+  - title: Faster Convergence with Multiway Preferences
+    authors: [Aadirupa Saha, Vitaly Feldman, Tomer Koren, Yishay Mansour]
+    venue: AISTATS 2024
+    arxiv: "2312.11788"
+
+  - title: Tight Risk Bounds for Gradient Descent on Separable Data
+    authors: [Matan Schliserman, Tomer Koren]
+    venue: NeurIPS 2023
+    note: Spotlight
+    arxiv: "2303.01135"
+
+  - title: Improved Regret for Efficient Online Reinforcement Learning with Linear Function Approximation
+    authors: [Uri Sherman, Tomer Koren, Yishay Mansour]
+    venue: ICML 2023
+    arxiv: "2301.13087"
+
+  - title: 'SGD with AdaGrad Stepsizes: Full Adaptivity with High Probability to Unknown Parameters, Unbounded Gradients and Affine Variance'
+    authors: [Amit Attia, Tomer Koren]
+    venue: ICML 2023
+    arxiv: "2302.08783"
+
+  - title: Near-Optimal Algorithms for Private Online Optimization in the Realizable Regime
+    authors: [Hilal Asi, Vitaly Feldman, Tomer Koren, Kunal Talwar]
+    venue: ICML 2023
+    arxiv: "2302.14154"
+
+  - title: Regret Minimization and Convergence to Equilibria in General-sum Markov Games
+    authors: [Liad Erez, Tal Lancewicki, Uri Sherman, Tomer Koren, Yishay Mansour]
+    venue: ICML 2023
+    arxiv: "2207.14211"
+
+  - title: 'Private Online Prediction from Experts: Separations and Faster Rates'
+    authors: [Hilal Asi, Vitaly Feldman, Tomer Koren, Kunal Talwar]
+    venue: COLT 2023
+    extra: 'Oral presentation at [TPDP 2023](http://tpdp.journalprivacyconfidentiality.org/2023/)'
+    arxiv: "2210.13537"
+
+  - title: Benign Underfitting of Stochastic Gradient Descent
+    authors: [Tomer Koren, Roi Livni, Yishay Mansour, Uri Sherman]
+    venue: NeurIPS 2022
+    arxiv: "2202.13361"
+
+  - title: Rate-Optimal Online Convex Optimization in Adaptive Linear Control
+    authors: [Asaf Cassel, Alon Cohen, Tomer Koren]
+    venue: NeurIPS 2022
+    extra: 'Oral presentation at [EWRL 2022](https://ewrl-org.github.io/EWRL15/)'
+    arxiv: "2206.01426"
+
+  - title: Better Best-of-Both-Worlds Bounds for Bandits with Switching Costs
+    authors: [Idan Amir, Guy Azov, Tomer Koren, Roi Livni]
+    venue: NeurIPS 2022
+    arxiv: "2206.03098"
+
+  - title: Stability vs Implicit Bias of Gradient Methods on Separable Data and Beyond
+    authors: [Matan Schliserman, Tomer Koren]
+    venue: COLT 2022
+    arxiv: "2202.13441"
+
+  - title: Efficient Online Linear Control with Stochastic Convex Costs and Unknown Dynamics
+    authors: [Asaf Cassel, Alon Cohen, Tomer Koren]
+    venue: COLT 2022
+    arxiv: "2203.01170"
+
+  - title: Uniform Stability for First-Order Empirical Risk Minimization
+    authors: [Amit Attia, Tomer Koren]
+    venue: COLT 2022
+    arxiv: "2207.08257"
+
+  - title: Towards Best-of-All-Worlds Online Learning with Feedback Graphs
+    authors: [Liad Erez, Tomer Koren]
+    venue: NeurIPS 2021
+    arxiv: "2107.09572"
+
+  - title: Optimal Rates for Random Order Online Optimization
+    authors: [Uri Sherman, Tomer Koren, Yishay Mansour]
+    venue: NeurIPS 2021
+    note: Oral
+    arxiv: "2106.15207"
+
+  - title: Never Go Full Batch (in Stochastic Convex Optimization)
+    authors: [Idan Amir, Yair Carmon, Tomer Koren, Roi Livni]
+    venue: NeurIPS 2021
+    arxiv: "2107.00469"
+
+  - title: Asynchronous Stochastic Optimization Robust to Arbitrary Delays
+    authors: [Alon Cohen, Amit Daniely, Yoel Drori, Tomer Koren, Mariano Schain]
+    venue: NeurIPS 2021
+    arxiv: "2106.11879"
+
+  - title: Algorithmic Instabilities of Accelerated Gradient Descent
+    authors: [Amit Attia, Tomer Koren]
+    venue: NeurIPS 2021
+    arxiv: "2102.02167"
+
+  - title: "SGD Generalizes Better Than GD (And Regularization Doesn't Help)"
+    authors: [Idan Amir, Tomer Koren, Roi Livni]
+    venue: COLT 2021
+    arxiv: "2102.01117"
+
+  - title: 'Lazy OCO: Online Convex Optimization on a Switching Budget'
+    authors: [Uri Sherman, Tomer Koren]
+    venue: COLT 2021
+    arxiv: "2102.03803"
+
+  - title: Online Markov Decision Processes with Aggregate Bandit Feedback
+    authors: [Alon Cohen, Haim Kaplan, Tomer Koren, Yishay Mansour]
+    venue: COLT 2021
+    arxiv: "2102.00490"
+
+  - title: 'Private Stochastic Convex Optimization: Optimal Rates in $\ell_1$ Geometry'
+    authors: [Hilal Asi, Vitaly Feldman, Tomer Koren, Kunal Talwar]
+    venue: ICML 2021
+    arxiv: "2103.01516"
+
+  - title: 'Online Policy Gradient for Model Free Learning of Linear Quadratic Regulators with $\sqrt{T}$ Regret'
+    authors: [Asaf Cassel, Tomer Koren]
+    venue: ICML 2021
+    arxiv: "2102.12608"
+
+  - title: Adversarial Dueling Bandits
+    authors: [Aadirupa Saha, Tomer Koren, Yishay Mansour]
+    venue: ICML 2021
+    arxiv: "2010.14563"
+
+  - title: Dueling Convex Optimization
+    authors: [Aadirupa Saha, Tomer Koren, Yishay Mansour]
+    venue: ICML 2021
+    links:
+      pdf: 'https://proceedings.mlr.press/v139/saha21b/saha21b.pdf'
+
+  - title: Stochastic Multi-Armed Bandits with Unrestricted Delay Distributions
+    authors: [Tal Lancewicki, Shahar Segal, Tomer Koren, Yishay Mansour]
+    venue: ICML 2021
+    arxiv: "2106.02436"
+
+  - title: Bandit Linear Control
+    authors: [Asaf Cassel, Tomer Koren]
+    venue: NeurIPS 2020
+    note: Spotlight
+    arxiv: "2007.00759"
+
+  - title: Stochastic Optimization with Laggard Data Pipelines
+    authors: [Naman Agarwal, Rohan Anil, Tomer Koren, Kunal Talwar, Cyril Zhang]
+    venue: NeurIPS 2020
+    arxiv: "2010.13639"
+
+  - title: Can Implicit Bias Explain Generalization? Stochastic Convex Optimization as a Case Study
+    authors: [Assaf Dauber, Meir Feder, Tomer Koren, Roi Livni]
+    venue: NeurIPS 2020
+    arxiv: "2003.06152"
+
+  - title: Prediction with Corrupted Expert Advice
+    authors: [Idan Amir, Idan Attias, Tomer Koren, Roi Livni, Yishay Mansour]
+    venue: NeurIPS 2020
+    note: Spotlight
+    arxiv: "2002.10286"
+
+  - title: Logarithmic Regret for Learning Linear Quadratic Regulators Efficiently
+    authors: [Asaf Cassel, Alon Cohen, Tomer Koren]
+    venue: ICML 2020
+    arxiv: "2002.08095"
+
+  - title: 'Private Stochastic Convex Optimization: Optimal Rates in Linear Time'
+    authors: [Vitaly Feldman, Tomer Koren, Kunal Talwar]
+    venue: STOC 2020
+    extra: "Preliminary version in [NeurIPS'19 Workshop on \"Privacy in Machine Learning\" (PriML'19)](https://priml-workshop.github.io/priml2019/)"
+    arxiv: "2005.04763"
+
+  - title: Memory-Efficient Adaptive Optimization
+    authors: [Rohan Anil, Vineet Gupta, Tomer Koren, Yoram Singer]
+    venue: NeurIPS 2019
+    arxiv: "1901.11150"
+
+  - title: Robust Bi-Tempered Logistic Loss Based on Bregman Divergences
+    authors: [Ehsan Amid, Manfred K. Warmuth, Rohan Anil, Tomer Koren]
+    venue: NeurIPS 2019
+    arxiv: "1906.03361"
+
+  - title: Better Algorithms for Stochastic Bandits with Adversarial Corruptions
+    authors: [Anupam Gupta, Tomer Koren, Kunal Talwar]
+    venue: COLT 2019
+    arxiv: "1902.08647"
+
+  - title: 'Learning Linear-Quadratic Regulators Efficiently with only $\sqrt{T}$ Regret'
+    authors: [Alon Cohen, Tomer Koren, Yishay Mansour]
+    venue: ICML 2019
+    arxiv: "1902.06223"
+
+  - title: Semi-Cyclic Stochastic Gradient Descent
+    authors: [Hubert Eichner, Tomer Koren, Brendan McMahan, Nathan Srebro, Kunal Talwar]
+    venue: ICML 2019
+    arxiv: "1904.10120"
+
+  - title: Online Linear-Quadratic Control
+    authors: [Alon Cohen, Avinatan Hassidim, Tomer Koren, Nevena Lazic, Yishay Mansour, Kunal Talwar]
+    venue: ICML 2018
+    arxiv: "1806.07104"
+
+  - title: 'Shampoo: Preconditioned Stochastic Tensor Optimization'
+    authors: [Vineet Gupta, Tomer Koren, Yoram Singer]
+    venue: ICML 2018
+    arxiv: "1802.09568"
+
+  - title: Multi-Armed Bandits with Metric Movement Costs
+    authors: [Tomer Koren, Roi Livni, Yishay Mansour]
+    venue: NIPS 2017
+    arxiv: "1710.08997"
+
+  - title: Affine-Invariant Online Optimization and the Low-rank Experts Problem
+    authors: [Tomer Koren, Roi Livni]
+    venue: NIPS 2017
+    links:
+      pdf: 'https://proceedings.neurips.cc/paper/2017/file/347665597cbfaef834886adbb848011f-Paper.pdf'
+
+  - title: Bandits with Movement Costs and Adaptive Pricing
+    authors: [Tomer Koren, Roi Livni, Yishay Mansour]
+    venue: COLT 2017
+    arxiv: "1702.07444"
+
+  - title: Tight Bounds for Bandit Combinatorial Optimization
+    authors: [Alon Cohen, Tamir Hazan, Tomer Koren]
+    venue: COLT 2017
+    arxiv: "1702.07539"
+
+  - title: The Limits of Learning with Missing Data
+    authors: [Brian Bullins, Elad Hazan, Tomer Koren]
+    venue: NIPS 2016
+    links:
+      pdf: 'https://papers.nips.cc/paper/6171-the-limits-of-learning-with-missing-data.pdf'
+
+  - title: Online Pricing With Strategic and Patient Buyers
+    authors: [Michal Feldman, Tomer Koren, Roi Livni, Yishay Mansour, Aviv Zohar]
+    venue: NIPS 2016
+    links:
+      pdf: 'https://papers.nips.cc/paper/6415-online-pricing-with-strategic-and-patient-buyers.pdf'
+
+  - title: Online Learning with Feedback Graphs Without the Graphs
+    authors: [Alon Cohen, Tamir Hazan, Tomer Koren]
+    venue: ICML 2016
+    arxiv: "1605.07018"
+
+  - title: Online Learning with Low Rank Experts
+    authors: [Elad Hazan, Tomer Koren, Roi Livni, Yishay Mansour]
+    venue: COLT 2016
+    arxiv: "1603.06352"
+
+  - title: The Computational Power of Optimization in Online Learning
+    authors: [Elad Hazan, Tomer Koren]
+    venue: STOC 2016
+    arxiv: "1504.02089"
+
+  - title: A Linear-Time Algorithm for Trust Region Problems
+    authors: [Elad Hazan, Tomer Koren]
+    venue: Mathematical Programming
+    details: '158(1–2):363–381, 2016'
+    arxiv: "1401.6757"
+    links:
+      journal: 'https://doi.org/10.1007/s10107-015-0933-y'
+
+  - title: Fast Rates for Exp-concave Empirical Risk Minimization
+    authors: [Tomer Koren, Kfir Levy]
+    venue: NIPS 2015
+    links:
+      pdf: 'https://papers.nips.cc/paper/6034-fast-rates-for-exp-concave-empirical-risk-minimization.pdf'
+
+  - title: 'Bandit Convex Optimization: $\sqrt{T}$ Regret in One Dimension'
+    authors: [Sébastien Bubeck, Ofer Dekel, Tomer Koren, Yuval Peres]
+    venue: COLT 2015
+    arxiv: "1502.06398"
+
+  - title: 'Online Learning with Feedback Graphs: Beyond Bandits'
+    authors: [Noga Alon, Nicolò Cesa-Bianchi, Ofer Dekel, Tomer Koren]
+    venue: COLT 2015
+    arxiv: "1502.07617"
+
+  - title: Oracle-Based Robust Optimization via Online Learning
+    authors: [Aharon Ben-Tal, Elad Hazan, Tomer Koren, Shie Mannor]
+    venue: Operations Research
+    details: '63(3):628–638, 2015'
+    arxiv: "1402.6361"
+    links:
+      journal: 'https://doi.org/10.1287/opre.2015.1374'
+
+  - title: 'The Blinded Bandit: Learning with Adaptive Feedback'
+    authors: [Ofer Dekel, Elad Hazan, Tomer Koren]
+    venue: NIPS 2014
+    links:
+      pdf: 'https://papers.nips.cc/paper/5527-the-blinded-bandit-learning-with-adaptive-feedback.pdf'
+      full version: './public/papers/blinded.pdf'
+
+  - title: 'Chasing Ghosts: Competing with Stateful Policies'
+    authors: [Uriel Feige, Tomer Koren, Moshe Tennenholtz]
+    venue: FOCS 2014
+    extra: 'Journal version in [SIAM Journal on Computing](https://doi.org/10.1137/14100227X), 2017'
+    arxiv: "1407.7635"
+
+  - title: 'Logistic Regression: Tight Bounds for Stochastic and Online Optimization'
+    authors: [Elad Hazan, Tomer Koren, Kfir Levy]
+    venue: COLT 2014
+    arxiv: "1405.3843"
+
+  - title: Online Learning with Composite Loss Functions
+    authors: [Ofer Dekel, Jian Ding, Tomer Koren, Yuval Peres]
+    venue: COLT 2014
+    arxiv: "1405.4471"
+
+  - title: 'Bandits with Switching Costs: $T^{2/3}$ Regret'
+    authors: [Ofer Dekel, Jian Ding, Tomer Koren, Yuval Peres]
+    venue: STOC 2014
+    arxiv: "1310.2997"
+
+  - title: Distributed Exploration in Multi-Armed Bandits
+    authors: [Eshcar Hillel, Zohar Karnin, Tomer Koren, Ronny Lempel, Oren Somekh]
+    venue: NIPS 2013
+    note: Spotlight
+    arxiv: "1311.0800"
+
+  - title: Almost Optimal Exploration in Multi-Armed Bandits
+    authors: [Zohar Karnin, Tomer Koren, Oren Somekh]
+    venue: ICML 2013
+    links:
+      pdf: 'https://proceedings.mlr.press/v28/karnin13.pdf'
+
+  - title: Linear Regression with Limited Observation
+    authors: [Elad Hazan, Tomer Koren]
+    venue: ICML 2012
+    award: Best Student Paper Runner-up
+    arxiv: "1108.4559"
+
+  - title: Supervised System Identification Based on Local PCA Models
+    authors: [Tomer Koren, Ronen Talmon, Israel Cohen]
+    venue: ICASSP 2012
+    links:
+      pdf: './public/papers/icassp.pdf'
+
+  - title: 'Beating SGD: Learning SVMs in Sublinear Time'
+    authors: [Elad Hazan, Tomer Koren, Nathan Srebro]
+    venue: NIPS 2011
+    links:
+      pdf: 'https://papers.nips.cc/paper/4359-beating-sgd-learning-svms-in-sublinear-time.pdf'
+      full version: './public/papers/simba.pdf'
+
+reports:
+  - title: A General Reduction for High-Probability Analysis with General Light-Tailed Distributions
+    authors: [Amit Attia, Tomer Koren]
+    venue: 'Manuscript, 2024'
+    arxiv: "2403.02873"
+
+  - title: 'Open Problem: Tight Convergence of SGD in Constant Dimension'
+    authors: [Tomer Koren, Shahar Segal]
+    venue: COLT 2020
+    links:
+      pdf: 'https://proceedings.mlr.press/v125/koren20a/koren20a.pdf'
+
+  - title: Disentangling Adaptive Gradient Methods from Learning Rates
+    authors: [Naman Agarwal, Rohan Anil, Elad Hazan, Tomer Koren, Cyril Zhang]
+    venue: Manuscript
+    extra: 'Appeared in [OPT 2019](https://opt-ml.org/)'
+    arxiv: "2002.11803"
+
+  - title: Scalable Second-Order Optimization for Deep Learning
+    authors: [Rohan Anil, Vineet Gupta, Tomer Koren, Kevin Regan, Yoram Singer]
+    venue: Manuscript
+    extra: "Appeared in [NeurIPS'19 Workshop on \"Beyond First Order Methods in ML\"](http://sites.google.com/site/optneurips19/)"
+    arxiv: "2002.09018"
+
+  - title: A Unified Approach to Adaptive Regularization in Online and Stochastic Optimization
+    authors: [Vineet Gupta, Tomer Koren, Yoram Singer]
+    venue: 'Manuscript, 2017'
+    arxiv: "1706.06569"
+
+  - title: 'Open Problem: Fast Stochastic Exp-Concave Optimization'
+    authors: [Tomer Koren]
+    venue: COLT 2013
+    links:
+      pdf: 'https://proceedings.mlr.press/v30/Koren13.pdf'

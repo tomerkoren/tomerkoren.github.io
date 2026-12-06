@@ -1,0 +1,76 @@
+name: Tomer Koren
+url: https://tomerkoren.github.io/
+photo: assets/img/tomer-koren.jpg
+description: >-
+  Tomer Koren is an Associate Professor of Computer Science at Tel Aviv University and a
+  Senior Research Scientist at Google Research, working on machine learning, optimization,
+  and reinforcement learning.
+
+positions:
+  - Associate Professor of [Computer Science](https://en-exact-sciences.tau.ac.il/computer), [Tel Aviv University](https://www.tau.ac.il/).
+  - Senior Research Scientist, [Google Research](https://research.google/), Tel Aviv.
+email: tkoren [at] tauex.tau.ac.il
+
+intro: >-
+  My research interests are in machine learning, optimization, and reinforcement learning.
+  My papers are listed [below](#publications), and also on
+  [Google Scholar](https://scholar.google.com/citations?user=wGG1voYAAAAJ) and
+  [DBLP](https://dblp.org/pid/12/10044).
+
+featured:
+  label: New papers
+  items:
+    - text: Near-Optimal Decentralized Stochastic Convex Optimization over Networks
+      url: https://arxiv.org/abs/2606.04757
+      note: NeurIPS 2026
+    - text: 'Mirror Descent Beyond Euclidean Stability: An Exponential Separation in Initialization Sensitivity'
+      url: https://arxiv.org/abs/2606.11431
+      note: NeurIPS 2026
+    - text: 'Cost-Aware SGD: Theory and Applications to LLM Policy Optimization'
+      url: https://arxiv.org/abs/2604.28020
+      note: NeurIPS 2026
+
+nav:
+  - text: Publications
+    url: "#publications"
+  - text: Students
+    url: "#students"
+  - text: About
+    url: "#about"
+
+sections:
+  - id: students
+    heading: Students
+    groups:
+      - label: Current
+        list:
+          - "Amit Attia (PhD)"
+          - Liad Erez (PhD)
+          - Nitai Kluger (MSc)
+          - "Matan Schliserman (PhD)"
+          - Shira Vansover-Hager (PhD)
+      - label: Alumni
+        list:
+          - "Uri Sherman (PhD, now at DoubleAI)"
+          - Asaf Cassel (PhD, now at Google Research)
+          - Noga Bar (MSc)
+          - Ofir Schlisselberg (MSc)
+          - Shahar Segal (MSc, now at DRW Israel)
+
+  - id: about
+    heading: More about me
+    text: >-
+      I received my PhD (2016) and MSc (2012) from the
+      [Technion—Israel Institute of Technology](https://www.technion.ac.il/en/), where I was advised by
+      [Elad Hazan](https://www.ehazan.com/). Before joining Tel Aviv University in 2019, I was a
+      Senior Research Scientist at Google Brain in Mountain View. My research has been supported by an
+      ERC Starting Grant (2022), and I received the Krill Prize of the Wolf Foundation (2023) and an
+      Alon Fellowship (2020).
+
+job_title: Associate Professor of Computer Science
+affiliations: [Tel Aviv University, Google Research]
+alumni_of: [Technion – Israel Institute of Technology]
+same_as:
+  - https://scholar.google.com/citations?user=wGG1voYAAAAJ
+  - https://dblp.org/pid/12/10044
+  - https://github.com/tomerkoren

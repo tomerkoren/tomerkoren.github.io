@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="author" content="{{name}}">
+<link rel="canonical" href="{{url}}{{path}}">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{name}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{url}}{{path}}">
+<meta property="og:image" content="{{url}}{{photo}}">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f9f8f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161514" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{root}}public/favicon.ico" sizes="any">
+<link rel="stylesheet" href="{{root}}assets/css/site.css?v={{css_version}}">
+{{jsonld}}
+</head>
+<body>
+<main class="page">
+{{body}}
+<footer class="footer">
+  <p>&copy; {{year}} {{name}}. Last updated {{updated}}.</p>
+</footer>
+</main>
+</body>
+</html>
