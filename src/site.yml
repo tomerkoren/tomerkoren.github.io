@@ -54,11 +54,11 @@ sections:
           - Shira Vansover-Hager (PhD)
       - label: Alumni
         list:
-          - "Uri Sherman (PhD, now at DoubleAI)"
+          - "Uri Sherman (PhD, now at doubleAI)"
           - Asaf Cassel (PhD, now at Google Research)
           - Noga Bar (MSc)
           - Ofir Schlisselberg (MSc)
-          - Shahar Segal (MSc, now at DRW Israel)
+          - Shahar Segal (MSc, now at DRW)
 
   - id: bio
     heading: Bio
