@@ -12,8 +12,12 @@ positions:
 email: tkoren [at] tauex.tau.ac.il
 
 intro: >-
-  My research interests are in machine learning, optimization, and reinforcement learning.
-  My papers are listed [below](#publications), and also on
+  I lead a research group at Tel Aviv University working on the foundations of
+  machine learning. We study the algorithms at the core of modern learning (stochastic and
+  online optimization, bandits, and reinforcement learning), asking when they provably work,
+  how efficiently, and why they generalize. More recently, we have also been studying the
+  optimization and reinforcement learning methods used to train large language models.
+  Our papers are listed [below](#publications), as well as on
   [Google Scholar](https://scholar.google.com/citations?user=wGG1voYAAAAJ) and
   [DBLP](https://dblp.org/pid/12/10044).
 
@@ -35,8 +39,8 @@ nav:
     url: "#publications"
   - text: Students
     url: "#students"
-  - text: About
-    url: "#about"
+  - text: Bio
+    url: "#bio"
 
 sections:
   - id: students
@@ -57,15 +61,18 @@ sections:
           - Ofir Schlisselberg (MSc)
           - Shahar Segal (MSc, now at DRW Israel)
 
-  - id: about
-    heading: More about me
+  - id: bio
+    heading: Bio
     text: >-
-      I received my PhD (2016) and MSc (2012) from the
-      [Technion—Israel Institute of Technology](https://www.technion.ac.il/en/), where I was advised by
-      [Elad Hazan](https://www.ehazan.com/). Before joining Tel Aviv University in 2019, I was a
-      Senior Research Scientist at Google Brain in Mountain View. My research has been supported by an
-      ERC Starting Grant (2022), and I received the Krill Prize of the Wolf Foundation (2023) and an
-      Alon Fellowship (2020).
+      Tomer Koren is an Associate Professor of Computer Science at Tel Aviv University and a
+      Senior Research Scientist at Google Research in Tel Aviv. His research focuses on the
+      foundations of machine learning, in particular stochastic and online
+      optimization, the generalization of optimization methods, bandits, and reinforcement
+      learning. He received his PhD from the [Technion](https://www.technion.ac.il/en/) in 2016,
+      advised by [Elad Hazan](https://www.ehazan.com/), and was a Senior Research Scientist at
+      Google Brain in Mountain View before joining Tel Aviv University in 2019. His research has
+      been supported by an ERC Starting Grant, and he has received the Krill Prize of the Wolf
+      Foundation, an Alon Fellowship, and paper awards at ALT 2025 and ALT 2026.
 
 job_title: Associate Professor of Computer Science
 affiliations: [Tel Aviv University, Google Research]
