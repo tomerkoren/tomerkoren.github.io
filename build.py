@@ -260,7 +260,7 @@ def render_body(site, pubs_html, people=None):
     f = site.get("featured")
     if f and f.get("items"):
         items = "\n".join(
-            "    <li>" + link(i["url"], md(i["text"]))
+            "    <li>" + (link(i["url"], md(i["text"])) if i.get("url") else f"<span>{md(i['text'])}</span>")
             + (f'<span class="when">{md(i["note"])}</span>' if i.get("note") else "") + "</li>"
             for i in f["items"])
         label = f.get("label", "News")

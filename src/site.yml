@@ -22,17 +22,16 @@ intro: >-
   [DBLP](https://dblp.org/pid/12/10044).
 
 featured:
-  label: New papers
+  label: News
   items:
-    - text: Near-Optimal Decentralized Stochastic Convex Optimization over Networks
-      url: https://arxiv.org/abs/2606.04757
-      note: NeurIPS 2026
-    - text: 'Mirror Descent Beyond Euclidean Stability: An Exponential Separation in Initialization Sensitivity'
-      url: https://arxiv.org/abs/2606.11431
-      note: NeurIPS 2026
-    - text: 'Cost-Aware SGD: Theory and Applications to LLM Policy Optimization'
-      url: https://arxiv.org/abs/2604.28020
-      note: NeurIPS 2026
+    - text: 'New preprint: [Supervised Learning with Hidden Correspondences](https://arxiv.org/abs/2612.02241)'
+      note: Dec 2026
+    - text: 'New preprint: [Optimistic Hedge in General-Sum Games: Fundamental Limits and Regret Bounds via Temporal Approximation](https://arxiv.org/abs/2611.07078)'
+      note: Nov 2026
+    - text: 'New preprint: [Near-Optimal Last-Iterate Convergence of SGD in the Smooth Interpolation Regime](https://arxiv.org/abs/2610.25469)'
+      note: Oct 2026
+    - text: '[Three papers](#y2026) accepted to NeurIPS 2026'
+      note: Sep 2026
 
 nav:
   - text: Publications
