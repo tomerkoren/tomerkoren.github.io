@@ -235,11 +235,9 @@ def render_publications(pubs, people):
 
 def person_md(x, people):
     s = str(x)
-    if not s.startswith("["):
-        for name in sorted(people, key=len, reverse=True):
-            if s == name or s.startswith(name + " "):
-                rest = s[len(name):].strip()
-                return link(people[name], esc_text(name)) + (" " + md(rest) if rest else "")
+    if people and "](" not in s:
+        names = "|".join(re.escape(n) for n in sorted(people, key=len, reverse=True))
+        s = re.sub(rf"(?<!\w)(?:{names})(?!\w)", lambda m: f"[{m.group(0)}]({people[m.group(0)]})", s)
     return md(s)
 
 
