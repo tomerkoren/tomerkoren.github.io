@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Office coffee</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="description" content="Log your coffees and see what you owe the cashbox.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#22362d" media="(prefers-color-scheme:dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Coffee">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{color-scheme:light;--paper:#fff;--grid:#dce8f5;--ink:#191a1f;--soft:#555d70;--pen:#1f45c9;--rule:#dfe4ec;--brew:#38211a;--foam:#f3dcb8;--crema:#f0cd97;--bean:#2a1710;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#22362d;--grid:#2c4439;--ink:#f4f2e8;--soft:#b5c5bc;--pen:#f8f5e6;--rule:#38524a;--brew:#180e0a;--foam:#ecd3ab;--crema:#e4bd86;--bad:#ffb4a9}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#22362d;--grid:#2c4439;--ink:#f4f2e8;--soft:#b5c5bc;--pen:#f8f5e6;--rule:#38524a;--brew:#180e0a;--foam:#ecd3ab;--crema:#e4bd86;--bad:#ffb4a9}
+*{box-sizing:border-box;min-width:0;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font:16px/1.45 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+h1{font-size:30px;line-height:1.1;font-weight:700}
+h2{font-size:19px;line-height:1.25;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;min-height:44px;cursor:pointer;touch-action:manipulation}
+input,select{width:100%;height:48px;padding:0 14px;border:1.5px solid var(--soft);border-radius:10px;background:var(--paper)}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.brew :focus-visible{outline-color:var(--foam)}
+[hidden]{display:none!important}
+.soft{color:var(--soft)}
+.bad{color:var(--bad)}
+.bad:empty{display:none}
+.link{font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.main:disabled{opacity:.5}
+.main{width:100%;min-height:54px;padding:0 18px;border-radius:14px;background:var(--crema);color:var(--bean);font-weight:700;font-size:17px}
+.icon{width:44px;display:grid;place-items:center}
+.icon svg{width:22px;height:22px}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.in{width:100%;max-width:480px;margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
+.screen{min-height:100%;display:flex;flex-direction:column}
+.brew{background:var(--brew);color:var(--foam);border-top:8px solid var(--crema)}
+.brew .in{padding-block:16px max(12px,env(safe-area-inset-bottom,0px))}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.pad{flex:1 0 auto;display:flex;flex-direction:column;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 -1px/24px 24px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) -1px 0/24px 24px;padding-top:env(safe-area-inset-top,0px)}
+.pad .in{flex:1 0 auto;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:52px}
+.who{display:flex;align-items:center;gap:6px;font-weight:700;font-size:19px;max-width:75%}
+.who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who svg{width:18px;height:18px;flex:none}
+#sum{text-align:left;font-size:clamp(46px,16vw,68px);line-height:1;font-weight:700;letter-spacing:-.02em;margin:2px 0 8px;overflow-wrap:anywhere}
+#sum.name{font-size:clamp(34px,11vw,48px);line-height:1.1;letter-spacing:0}
+#tallyBox{flex:1 0 56px;margin-top:16px;position:relative}
+#tally{position:absolute;inset:0;width:100%;height:100%;stroke:var(--pen);overflow:visible}
+#tally .waiting{stroke-opacity:.45}
+#tally .fresh{stroke-dasharray:1;animation:draw .26s ease-out both}
+@keyframes draw{from{stroke-dashoffset:1;opacity:0}8%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+.status{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}
+.status button{flex:none;color:var(--ink)}
+.sizes{display:grid;gap:12px}
+.size{min-height:clamp(96px,17vh,140px);border-radius:16px;background:var(--crema);color:var(--bean);display:grid;place-content:center;justify-items:center;gap:2px;transition:transform .08s}
+.size:active{transform:scale(.97)}
+.size svg{height:30px;width:auto;margin-bottom:4px}
+.sizes.many .size b{font-size:17px}
+.size b{font-size:21px;line-height:1.2;overflow-wrap:anywhere;text-align:center;padding-inline:4px}
+.size.done{background:var(--foam)}
+.others{display:flex;justify-content:center;margin-top:6px}
+#note{text-align:center;font-size:14px;padding-bottom:2px}
+</style>
+<main id="home" class="screen" hidden>
+  <section class="pad"><div class="in">
+    <div class="top">
+      <button id="who" class="who" aria-label="Change who uses this phone"><span id="whoName" dir="auto"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button id="openAdmin" class="icon" aria-label="Admin"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+    </div>
+    <p id="sumLabel">You owe the cashbox</p>
+    <p id="sum" dir="auto"></p>
+    <p id="since" class="soft"></p>
+    <p id="prev" class="soft" hidden></p>
+    <div id="tallyBox"><p id="empty" class="soft" hidden>No coffees yet. Tap a size below to log your first.</p><svg id="tally" role="img" aria-label=""></svg></div>
+    <div class="status"><p id="status" aria-live="polite" aria-atomic="true"></p><button id="statusBtn" class="link" hidden></button></div>
+  </div></section>
+  <section class="brew"><div class="in">
+    <div id="sizes" class="sizes"></div>
+    <div class="others"><button id="other" class="link">Log for someone else</button></div>
+    <p id="note" hidden></p>
+  </div></section>
+</main>
+
+<style>
+#pick{height:100%}
+#pick .list{flex:1;min-height:0;overflow-y:auto;padding-top:env(safe-area-inset-top,0px)}
+#pick h1{margin-bottom:4px}
+#names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-block:18px 24px}
+#names button{min-height:52px;padding:6px 10px;border:1.5px solid var(--rule);border-radius:12px;background:var(--paper);font-weight:500;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
+#names button:active{border-color:var(--pen)}
+#names button[aria-current]{border-color:var(--pen);color:var(--pen)}
+</style>
+<main id="pick" class="screen" hidden>
+  <section class="list"><div class="in">
+    <div class="top"><button id="pickBack" class="icon" style="margin-left:-11px" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button></div>
+    <h1 id="pickTitle"></h1>
+    <p id="pickNote" class="soft"></p>
+    <div id="names"></div>
+  </div></section>
+  <section class="brew" id="pickFoot"><div class="in"><button id="addMe" class="main"></button></div></section>
+</main>
+
+<main id="gate" class="screen" hidden>
+  <section class="pad"><form id="gateForm" class="in" style="justify-content:center;gap:14px">
+    <h1>Office coffee</h1>
+    <p id="gateText">Enter the group code to open the app on this phone.</p>
+    <label for="gateCode" class="soft">Group code</label>
+    <input id="gateCode" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <p id="gateBad" class="bad" aria-live="polite"></p>
+    <button class="main">Open</button>
+  </form></section>
+</main>
+
+<style>
+#admin .brew{border-top:0;border-bottom:8px solid var(--crema);padding-top:env(safe-area-inset-top,0px)}
+#admin .brew .in{padding-block:0 18px}
+#aSum{font-size:clamp(40px,13vw,56px);line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:2px 0 4px}
+#aSince{margin-bottom:16px}
+.block{padding-block:24px 6px}
+.brew .pair{margin:8px 0 -8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border:1.5px solid var(--soft);border-radius:12px;overflow:hidden}
+.seg button{font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible{outline-offset:-4px}
+#periodPick{margin-top:12px}
+#owes{list-style:none;padding:0;margin-top:8px}
+#owes li{border-bottom:1px solid var(--rule)}
+#owes .r{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;text-align:start}
+#owes b{font-weight:500;flex:none}
+#owes .zero{color:var(--soft)}
+.pair{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:8px}
+#admin .foot{height:max(32px,env(safe-area-inset-bottom,0px))}
+</style>
+<main id="admin" class="screen" hidden>
+  <section class="brew"><div class="in">
+    <div class="top"><button id="adminBack" class="icon" style="margin-left:-11px" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button><span style="font-weight:700">Admin</span><span style="width:33px"></span></div>
+    <p>Current period</p>
+    <p id="aSum"></p>
+    <p id="aSince"></p>
+    <button id="newPeriod" class="main">Start new period</button>
+    <div class="pair"><button id="openPrices" class="link">Prices and sizes</button><button id="invite" class="link">Invite people</button></div>
+  </div></section>
+  <section class="in block">
+    <h2>Who owes what</h2>
+    <div class="seg" role="group" aria-label="Period"><button id="segNow" aria-pressed="true">Current</button><button id="segOld" aria-pressed="false">Previous</button></div>
+    <select id="periodPick" aria-label="Previous period" hidden></select>
+    <div class="pair"><button id="copyList" class="link">Copy list</button><button id="addPerson" class="link">Add person</button><button id="reopen" class="link" hidden>Reopen this period</button></div>
+    <p id="listNote" class="soft"></p>
+    <ul id="owes"></ul>
+  </section>
+  <div class="foot"></div>
+</main>
+
+<style>
+dialog{border:0;padding:22px 20px;background:var(--paper);color:var(--ink);width:100%;max-width:480px;max-height:86%;overflow-y:auto}
+dialog::backdrop{background:rgba(10,6,4,.55)}
+dialog.low{margin:auto auto 0;border-radius:22px 22px 0 0;padding-bottom:max(20px,env(safe-area-inset-bottom,0px))}
+dialog.high{margin:max(12px,env(safe-area-inset-top,0px)) auto auto;width:calc(100% - 24px);border-radius:18px}
+dialog form{display:grid;gap:12px}
+dialog label{display:grid;gap:6px}
+dialog ul{list-style:none;padding:0}
+dialog li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--rule)}
+dialog .plain{width:100%;font-weight:500}
+dialog .pin{height:64px;text-align:center;font-size:30px;font-weight:700;letter-spacing:.45em;padding-left:.8em}
+dialog .hide{-webkit-text-security:disc}
+.prow{display:flex!important;justify-content:space-between;align-items:center;gap:12px!important}
+.prow input{width:110px}
+.zrow{display:grid;grid-template-columns:minmax(0,1fr) 72px 62px 30px;gap:8px;align-items:center}
+.zrow input{padding-inline:12px}
+.zrow .cost{text-align:end;font-weight:500}
+.zrow .icon{width:30px}
+.zhead{font-size:14px;margin-bottom:-6px}
+#zrows{display:grid;gap:10px}
+#toast{position:fixed;inset:auto 16px max(20px,env(safe-area-inset-bottom,0px));margin-inline:auto;max-width:440px;padding:14px 18px;border-radius:14px;background:var(--ink);color:var(--paper);font-weight:500;transition:opacity .2s,transform .2s;opacity:0;transform:translateY(12px);pointer-events:none}
+#toast.on{opacity:1;transform:none}
+</style>
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+<p id="toast" role="status"></p>
+
+<script src="config.js"></script>
+<script>
+{
+const C = window.COFFEE || {};
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const money = v => (v < 0 ? '-' : '') + '₪' + Math.abs(v).toFixed(2);
+const cents = v => Math.round(v * 100) / 100;
+const total = list => cents(list.reduce((sum, c) => sum + c.owes, 0));
+const count = n => n + (n === 1 ? ' coffee' : ' coffees');
+const num = text => { const n = parseFloat(String(text).replace(',', '.')); return isFinite(n) ? n : NaN; };
+const uid = () => Array.from({ length: 12 }, () => '0123456789abcdefghijklmnopqrstuvwxyz'[Math.floor(Math.random() * 36)]).join('');
+const iso = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+const dateOf = text => { const [y, m, d] = text.split('-').map(Number); return new Date(y, m - 1, d); };
+const day = (text, extra) => { const d = dateOf(text); return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...extra, ...(d.getFullYear() !== new Date().getFullYear() && { year: 'numeric' }) }); };
+const span = p => p.from === p.to ? day(p.from) : day(p.from) + ' to ' + day(p.to);
+const near = text => { const ago = Math.round((dateOf(iso(new Date())) - dateOf(text)) / 864e5); return ago === 0 ? 'Today' : ago === 1 ? 'Yesterday' : day(text, { weekday: 'short' }); };
+
+const make = (tag, props = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) if (v != null) k in e ? e[k] = v : e.setAttribute(k, v);
+  e.append(...kids.filter(k => k != null));
+  return e;
+};
+const nameTag = text => make('span', { dir: 'auto', textContent: text });
+
+const held = {};
+const store = {
+  get(key) { try { const t = C.memory ? held[key] : localStorage.getItem('coffee.' + key) ?? held[key]; return t == null ? null : JSON.parse(t); } catch { return null; } },
+  set(key, value) { held[key] = JSON.stringify(value); if (!C.memory) try { localStorage.setItem('coffee.' + key, held[key]); } catch {} }
+};
+
+let code = store.get('code') || '';
+let me = store.get('me') || '';
+let token = store.get('token') || '';
+let adminCode = store.get('admin') || '';
+let S = store.get('state');
+let A = null;
+let queue = store.get('queue') || [];
+let view = '', pickFor = 'me', guest = null, flash = null, suggested = '';
+let online = true, sending = false, lockUntil = 0, lastSync = 0, retry = 0, oldPeriod = 0, tab = 'now';
+
+const SAY = {
+  taken: 'That name is already on the list. Add an initial, like Dana K.',
+  name: 'Enter a name first.',
+  prices: 'Every size needs its own name and a weight, and the price must be above zero.',
+  pinShape: 'A PIN is 4 digits.',
+  locked: 'Too many tries. Wait 15 minutes, or ask the admin to reset the PIN.',
+  hasPin: 'This name has a PIN by now. Close this and pick the name again.',
+  oldPin: 'That name was used before with another PIN. Enter that one, or ask the admin to reset it.',
+  pin: 'Your PIN was changed. Enter the new one first.',
+  admin: 'That admin code is not right.',
+  code: 'That group code is not right.',
+  busy: 'The sheet is busy. Try again in a moment.',
+  server: 'The sheet could not save that. Try again in a moment.',
+  offline: 'No connection. Try again when you are back online.'
+};
+const say = e => e.error === 'wrongPin' ? `That PIN is not right. ${e.left} ${e.left === 1 ? 'try' : 'tries'} left.` : SAY[e.error || e] || SAY.server;
+
+const calls = new Set();
+async function call(op) {
+  const body = JSON.stringify({ code, ...op });
+  if (C.local) return JSON.parse(await C.local(body));
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), 20000);
+  calls.add(stop);
+  try {
+    const r = await fetch(C.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body, credentials: 'omit', signal: stop.signal });
+    return await r.json();
+  } finally { clearTimeout(timer); calls.delete(stop); }
+}
+
+function took(r, asked) {
+  online = true;
+  lastSync = Date.now();
+  const mineBefore = S && S.me;
+  S = r;
+  if (r.admin) A = r.admin;
+  if (asked !== me) S.me = mineBefore && mineBefore.id === me ? mineBefore : null;
+  else if (me && !r.me) lockedOut();
+  store.set('state', { ...S, admin: undefined });
+}
+
+function lockedOut() {
+  const p = S.people.find(x => x.id === me);
+  setMe('');
+  pickFor = 'me';
+  view = 'pick';
+  if (p) setTimeout(signIn, 400, p);
+  else toast('You are no longer on the list. Add yourself to come back.');
+}
+
+async function sync() {
+  const asked = me;
+  try {
+    const r = await call({ do: 'state', me: asked, token });
+    if (r.error === 'code') return badCode();
+    if (r.error) online = false;
+    else took(r, asked);
+  } catch { online = false; }
+  render();
+}
+
+async function flush() {
+  if (sending || !queue.length) return;
+  sending = true;
+  clearTimeout(retry);
+  while (queue.length) {
+    const { tries, ...op } = queue[0];
+    if (op.me === me) op.token = token;
+    let r;
+    try { r = await call(op); } catch { online = false; break; }
+    if (r.error === 'code') { sending = false; return badCode(); }
+    if (r.error === 'pin' && !op.who && (op.me === me || !me)) { sending = false; if (me) sync(); return; }
+    if (r.error === 'busy' || r.error === 'server') {
+      queue[0].tries = (tries || 0) + 1;
+      if (queue[0].tries < 6) { store.set('queue', queue); break; }
+      flash = { text: 'Your last coffee could not be saved. Please log it again.' };
+    }
+    queue.shift();
+    store.set('queue', queue);
+    if (!r.error) took(r, op.me);
+    else if (r.error === 'size') { flash = { text: 'The sizes have changed. Please log that one again.' }; await sync(); }
+    else if (r.error === 'closed') { flash = { text: 'That coffee belongs to a closed period, so it stays.' }; await sync(); }
+    else if (r.error === 'person') await sync();
+    else if (r.error === 'pin') flash = { text: 'That PIN has changed, so the coffee was not saved.' };
+    render();
+  }
+  sending = false;
+  if (queue.length) retry = setTimeout(flush, online ? 4000 : 15000);
+  render();
+}
+
+function badCode() {
+  $('gateBad').textContent = code ? say('code') : '';
+  view = 'gate';
+  render();
+}
+
+function setMe(id, key) {
+  me = id;
+  token = key || '';
+  store.set('me', me);
+  store.set('token', token);
+  if (!C.local) try { history.replaceState(null, '', '#' + code + (id ? '.' + id : '')); } catch {}
+}
+
+function mine() {
+  let list = S.me ? S.me.coffees.slice() : [];
+  for (const op of queue) {
+    if ((op.who || op.me) !== me) continue;
+    if (op.do === 'undo') list = list.filter(c => c.id !== op.id);
+    const z = op.do === 'log' && !list.some(c => c.id === op.id) && S.sizes.find(z => z.name === op.size);
+    if (z) list.push({ id: op.id, date: op.date, size: z.name, grams: z.grams, owes: cents(z.grams * S.price), waiting: true });
+  }
+  return list;
+}
+
+function logCoffee(size) {
+  if (Date.now() < lockUntil) return;
+  lockUntil = Date.now() + 1300;
+  const op = { do: 'log', me, token, size: size.name, id: uid(), date: iso(new Date()) };
+  if (guest) { op.who = guest.id; op.whoToken = guest.token; }
+  queue.push(op);
+  store.set('queue', queue);
+  flash = { op, until: Date.now() + 9000, text: size.name + ' logged' + (guest ? ' for ' + guest.name : '') };
+  guest = null;
+  if (navigator.vibrate) navigator.vibrate(12);
+  render(op.id);
+  const b = [...$('sizes').children].find(x => x.dataset.size === size.name);
+  if (b) {
+    const was = [...b.childNodes];
+    b.classList.add('done');
+    b.replaceChildren(svg('0 0 24 24', ['m5 13 4.5 4.5L19 7']), make('b', { textContent: 'Logged' }));
+    setTimeout(() => { b.classList.remove('done'); b.replaceChildren(...was); }, 1300);
+  }
+  setTimeout(() => { if (flash && flash.op === op) { flash = null; render(); } }, 9100);
+  flush();
+}
+
+function remove(id, from) {
+  const at = queue.findIndex(q => q.do === 'log' && q.id === id);
+  if (at > 0 || (at === 0 && !sending)) queue.splice(at, 1);
+  else queue.push({ do: 'undo', me, token, id, ...(from && from.who && { who: from.who, whoToken: from.whoToken }) });
+  store.set('queue', queue);
+  render();
+  flush();
+}
+
+function svg(box, paths, cls) {
+  const s = document.createElementNS(NS, 'svg');
+  s.setAttribute('viewBox', box);
+  s.setAttribute('aria-hidden', 'true');
+  for (const d of paths) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); s.append(p); }
+  if (cls) s.setAttribute('class', cls);
+  return s;
+}
+
+const shake = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return (x - Math.floor(x) - .5) * 2; };
+const strokePath = i => {
+  const x = 6 + (i % 5) * 12, f = n => n.toFixed(1);
+  return i % 5 === 4
+    ? `M${f(-3 + shake(i, 1) * 2)} ${f(37 + shake(i, 2) * 3)}Q${f(24 + shake(i, 3) * 2)} ${f(25 + shake(i, 4) * 3)} ${f(51 + shake(i, 5) * 2)} ${f(10 + shake(i, 6) * 3)}`
+    : `M${f(x + shake(i, 1) * 1.6)} ${f(3 + shake(i, 2) * 2.5)}Q${f(x + shake(i, 3) * 2.6)} 24 ${f(x + shake(i, 4) * 1.8)} ${f(45 + shake(i, 5) * 2.5)}`;
+};
+const strokesFor = grams => grams > 0 ? Math.min(5, Math.max(1, Math.round(grams / 9))) : 0;
+
+let tallyKey = '';
+function drawTally(list, freshId) {
+  const box = $('tallyBox'), art = $('tally');
+  const marks = list.flatMap(c => Array.from({ length: strokesFor(c.grams) }, () => c));
+  const groups = Math.ceil(marks.length / 5), W = box.clientWidth, H = box.clientHeight;
+  const key = [W, H, ...marks.map(c => c.id + (c.waiting && !online ? '?' : ''))].join();
+  if (key === tallyKey) return;
+  tallyKey = key;
+  let k = 1, across = 1;
+  for (; k > .3; k -= .04) {
+    across = Math.max(1, Math.floor((W + 16 * k) / (68 * k)));
+    if (Math.ceil(groups / across) * 60 * k <= H) break;
+  }
+  let delay = 0;
+  art.replaceChildren(...marks.map((c, i) => {
+    const g = Math.floor(i / 5), p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', strokePath(i));
+    p.setAttribute('transform', `translate(${(g % across * 68 * k + 3).toFixed(1)} ${(Math.floor(g / across) * 60 * k).toFixed(1)}) scale(${k.toFixed(2)})`);
+    p.setAttribute('stroke-width', 3.6);
+    if (c.waiting && !online) p.classList.add('waiting');
+    if (c.id === freshId) { p.setAttribute('pathLength', 1); p.classList.add('fresh'); p.style.animationDelay = delay + 'ms'; delay += 190; }
+    return p;
+  }));
+  art.setAttribute('aria-label', count(list.length) + ' this period');
+}
+
+let sizesKey = '';
+function drawSizes() {
+  const key = JSON.stringify([S.sizes, S.price]);
+  if (key === sizesKey) return;
+  sizesKey = key;
+  const n = S.sizes.length;
+  $('sizes').className = 'sizes' + (n > 2 ? ' many' : '');
+  $('sizes').style.gridTemplateColumns = `repeat(${n === 4 ? 2 : Math.min(3, n)},minmax(0,1fr))`;
+  $('sizes').replaceChildren(...S.sizes.map(z => {
+    const cost = money(cents(z.grams * S.price)), n = strokesFor(z.grams);
+    const mark = svg(n === 5 ? '-6 0 60 48' : `0 0 ${n * 12} 48`, Array.from({ length: n }, (_, i) => strokePath(i + 5)));
+    mark.style.strokeWidth = 5;
+    const b = make('button', { className: 'size', 'aria-label': `Log ${z.name}, ${cost}` }, mark, make('b', { dir: 'auto', textContent: z.name }), make('span', { textContent: cost }));
+    b.dataset.size = z.name;
+    b.onclick = () => logCoffee(z);
+    return b;
+  }));
+}
+
+function render(freshId) {
+  if (view !== 'gate' && S) {
+    if (!view || (view === 'home' && !me)) view = me ? 'home' : 'pick';
+    if (view === 'admin' && !A) view = 'home';
+  }
+  const shown = view === 'gate' ? 'gate' : S ? view : 'pick';
+  for (const v of ['home', 'pick', 'gate', 'admin']) $(v).hidden = v !== shown;
+  if (shown === 'home') drawHome(freshId);
+  if (shown === 'pick') drawPick();
+  if (shown === 'admin') drawAdmin();
+}
+
+function drawHome(freshId) {
+  const list = mine(), owner = S.people.find(p => p.id === me);
+  const name = S.me ? S.me.name : owner ? owner.name : '';
+  $('whoName').textContent = name;
+  $('who').setAttribute('aria-label', name + ', PIN and other options');
+  $('note').hidden = !C.note;
+  $('note').textContent = C.note || '';
+  $('sum').className = guest ? 'name' : '';
+  $('sumLabel').textContent = guest ? 'This one is for' : 'You owe the cashbox';
+  $('sum').textContent = guest ? guest.name : S.me || queue.length ? money(total(list)) : '…';
+  $('since').textContent = guest ? 'It goes on their tally, not yours.' : 'Current period, since ' + day(S.since);
+  const before = !guest && S.me && S.me.previous;
+  $('prev').hidden = !before;
+  if (before) $('prev').textContent = `Previous period, ${span(before)}: ${money(before.owes)}`;
+  $('other').hidden = !!guest;
+  $('empty').hidden = !!guest || !S.me || list.length > 0;
+  drawSizes();
+  drawTally(guest ? [] : list, freshId);
+
+  const waiting = queue.filter(q => q.do === 'log').length;
+  const b = $('statusBtn');
+  let text = '', act = null, label = '';
+  if (guest) { label = 'Cancel'; act = () => { guest = null; render(); }; }
+  else if (flash) {
+    text = flash.text;
+    if (flash.op) { label = 'Undo'; const { op } = flash; act = () => { flash = null; remove(op.id, op); }; }
+  } else {
+    text = !online && waiting ? count(waiting) + ' waiting for a connection' : !online ? 'No connection. You can still log coffees.' : list.length ? count(list.length) : '';
+    if (list.length) { label = 'See list'; act = showList; }
+  }
+  $('status').textContent = text;
+  b.hidden = !act;
+  b.textContent = label;
+  b.onclick = act;
+}
+
+function drawPick() {
+  const other = pickFor === 'other';
+  $('pickBack').style.visibility = S && me ? '' : 'hidden';
+  $('pickTitle').textContent = !S ? 'Office coffee' : other ? 'Who is it for?' : 'Who are you?';
+  $('pickNote').textContent = S ? other ? 'Just this one coffee, with their PIN.' : 'You need your PIN once, then this phone remembers you.' : online ? 'Opening…' : 'No connection yet.';
+  $('pickFoot').hidden = other;
+  $('addMe').textContent = !S && !online ? 'Try again' : 'I’m not on the list';
+  $('addMe').disabled = !S && online;
+  $('names').replaceChildren(...(S ? S.people.filter(p => !other || p.id !== me) : []).map(p => {
+    const b = make('button', { dir: 'auto', textContent: p.name });
+    if (!other && p.id === me) b.setAttribute('aria-current', 'true');
+    b.onclick = () => choose(p);
+    return b;
+  }));
+}
+
+function choose(p) {
+  if (p.id !== me) return signIn(p);
+  view = 'home';
+  render();
+}
+
+function signIn(p, cancel) {
+  const other = pickFor === 'other', first = !p.pin;
+  ask({
+    title: p.name,
+    text: first ? other ? 'They have no PIN yet, so they choose one now. 4 digits.' : 'Choose a 4-digit PIN, so only you can open your tally.' : (other ? 'Enter their PIN to put this coffee on their tally.' : 'Enter your PIN.') + (C.pinHint ? ' ' + C.pinHint : ''),
+    fields: [{ key: 'pin', label: first ? 'New PIN' : 'PIN', pin: first ? 'new' : 'old' }],
+    ok: first ? 'Save PIN' : other ? 'Continue' : 'Open',
+    cancel,
+    async run(pin) {
+      const r = await call({ do: 'signIn', who: p.id, pin, fresh: first, ...(other && { me, token }) });
+      if (r.error) return r;
+      if (other) { took(r, me); guest = { ...p, token: r.token }; view = 'home'; render(); }
+      else enter(r);
+    }
+  });
+}
+
+function enter(r) {
+  setMe(r.id, r.token);
+  flash = null;
+  guest = null;
+  view = 'home';
+  took(r, r.id);
+  render();
+  flush();
+  setTimeout(homeTip, 400);
+}
+
+function openMe() {
+  const button = (text, act) => make('button', { className: 'plain', textContent: text, onclick: act });
+  openDialog(false,
+    make('h2', { id: 'dlgTitle', dir: 'auto', textContent: $('whoName').textContent }),
+    button('Change PIN', () => ask({
+      title: 'Change PIN',
+      text: 'Any other phone that uses your name will ask for the new one.',
+      fields: [{ key: 'pin', label: 'New PIN', pin: 'new' }],
+      ok: 'Save PIN',
+      async run(pin) {
+        const r = await call({ do: 'setPin', me, token, pin });
+        if (r.error) return r;
+        setMe(r.id, r.token);
+        took(r, r.id);
+        render();
+        toast('PIN changed.');
+      }
+    })),
+    button('Use this phone as someone else', () => { closeDialog(); guest = null; pickFor = 'me'; view = 'pick'; render(); }),
+    button('Close', closeDialog));
+}
+
+function homeTip() {
+  const alone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (C.local || alone || store.get('tip') || !matchMedia('(pointer: coarse)').matches) return;
+  store.set('tip', 1);
+  ask({
+    title: 'Keep it one tap away',
+    text: /iPhone|iPad|iPod/.test(navigator.userAgent) ? 'Tap the Share button, then Add to Home Screen. The app will open straight to your own tally.' : 'Open the browser menu, then tap Add to Home screen. The app will open straight to your own tally.',
+    ok: 'Got it', cancel: 'Not now', run() {}
+  });
+}
+
+function openDialog(high, ...kids) {
+  const d = $('dlg');
+  d.className = high ? 'high' : 'low';
+  d.replaceChildren(...kids);
+  if (!d.open) d.showModal();
+}
+const closeDialog = () => $('dlg').open && $('dlg').close();
+
+let toastTimer = 0;
+function toast(text) {
+  $('toast').textContent = text;
+  $('toast').classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('on'), 3600);
+}
+
+function ask({ title, text, fields = [], ok, cancel = 'Cancel', extras = [], run }) {
+  const inputs = fields.map(f => make('input', { id: 'f-' + f.key, className: f.pin ? f.pin === 'old' ? 'pin hide' : 'pin' : '', value: f.value ?? '', inputMode: f.pin ? 'numeric' : f.mode || 'text', autocomplete: 'off', maxLength: f.pin ? 4 : f.max || 40, dir: f.pin ? 'ltr' : 'auto' }));
+  const bad = make('p', { className: 'bad', 'aria-live': 'polite' });
+  const go = make('button', { className: 'main', textContent: ok });
+  const form = make('form', {},
+    make('h2', { id: 'dlgTitle', dir: 'auto', style: 'text-align:left', textContent: title }),
+    text ? make('p', { textContent: text }) : null,
+    ...fields.map((f, i) => make('label', {}, make('span', { className: 'soft', textContent: f.label }), inputs[i])),
+    bad, go, ...extras.map(x => make('button', { type: 'button', className: 'plain', textContent: x.label, onclick: () => attempt(x.run) })),
+    make('button', { type: 'button', className: 'plain', textContent: cancel, onclick: closeDialog }));
+  let working = false;
+  async function attempt(fn) {
+    if (working) return;
+    working = true;
+    bad.textContent = '';
+    go.style.opacity = .6;
+    try { const e = await fn(...inputs.map(i => i.value.trim())); if (e) { bad.textContent = say(e); inputs.forEach((i, n) => { if (fields[n].pin === 'old') i.value = ''; }); inputs[0] && inputs[0].focus(); } else closeDialog(); }
+    catch { bad.textContent = say('offline'); }
+    go.style.opacity = '';
+    working = false;
+  }
+  form.onsubmit = e => { e.preventDefault(); attempt(run); };
+  inputs.forEach((i, n) => i.oninput = () => {
+    bad.textContent = '';
+    if (fields[n].pin) i.value = i.value.replace(/\D/g, '');
+    if (fields[n].pin === 'old' && i.value.length === 4) attempt(run);
+  });
+  openDialog(fields.length > 0, form);
+  if (inputs[0]) { inputs[0].focus(); inputs[0].select(); }
+}
+
+function addName(forAdmin) {
+  ask({
+    title: forAdmin ? 'Add a person' : 'Add yourself',
+    text: forAdmin ? 'They choose their own PIN on first use. To add many at once, paste the names into the People tab of the Google Sheet.' : null,
+    fields: forAdmin ? [{ key: 'name', label: 'Their name', max: 30 }] : [{ key: 'name', label: 'Your name', max: 30 }, { key: 'pin', label: 'Choose a 4-digit PIN', pin: 'new' }],
+    ok: 'Add',
+    async run(name, pin) {
+      if (!name) return 'name';
+      if (forAdmin) return adminDo({ do: 'join', name });
+      if (!/^\d{4}$/.test(pin)) return 'pinShape';
+      const r = await call({ do: 'join', name, pin });
+      if (r.error) return r;
+      enter(r);
+    }
+  });
+}
+
+function showList() {
+  const list = mine().reverse();
+  openDialog(false,
+    make('h2', { id: 'dlgTitle', textContent: 'Your coffees this period' }),
+    make('ul', {}, ...list.map(c => {
+      const row = make('li', {}, make('span', {}, near(c.date) + ', ', nameTag(c.size)), make('span', { style: 'display:flex;align-items:center;gap:14px;flex:none' }, money(c.owes), make('button', { className: 'link', textContent: 'Remove', 'aria-label': `Remove ${c.size}, ${near(c.date)}`, onclick() { remove(c.id); mine().length ? row.remove() : closeDialog(); } })));
+      return row;
+    })),
+    make('button', { className: 'plain', style: 'margin-top:8px', textContent: 'Close', onclick: closeDialog }));
+}
+
+async function adminDo(op) {
+  const r = await call({ ...op, me, token, admin: adminCode });
+  if (r.error === 'admin') { adminCode = ''; store.set('admin', ''); }
+  if (r.error) return r.error;
+  took(r, me);
+  render();
+}
+
+function openAdmin() {
+  const unlock = async value => {
+    adminCode = value;
+    const e = value ? await adminDo({ do: 'state' }) : 'admin';
+    if (e) { adminCode = ''; return e; }
+    store.set('admin', adminCode);
+    view = 'admin';
+    tab = 'now';
+    render();
+    scrollTo(0, 0);
+  };
+  const prompt = () => ask({ title: 'Admin', text: C.adminHint || null, fields: [{ key: 'admin', label: 'Admin code', mode: 'numeric', max: 12 }], ok: 'Open', run: unlock });
+  if (!adminCode) return prompt();
+  unlock(adminCode).then(e => { if (e) prompt(); }).catch(() => toast(say('offline')));
+}
+
+function drawAdmin() {
+  const owing = A.people.filter(p => p.coffees);
+  $('aSum').textContent = money(total(A.people));
+  $('aSince').textContent = `Since ${day(S.since)}, ` + (owing.length ? `from ${owing.length} ${owing.length === 1 ? 'person' : 'people'}` : 'nothing logged yet');
+  const old = tab === 'old';
+  $('segNow').setAttribute('aria-pressed', !old);
+  $('segOld').setAttribute('aria-pressed', old);
+  const pick = $('periodPick');
+  if (!A.periods.some(p => p.period === oldPeriod)) oldPeriod = A.periods.length ? A.periods[0].period : 0;
+  pick.hidden = !old || A.periods.length < 2;
+  pick.replaceChildren(...A.periods.map(p => make('option', { value: p.period, textContent: span(p) + ', ' + money(total(p.people)), selected: p.period === oldPeriod })));
+  const shown = old ? A.periods.find(p => p.period === oldPeriod) : null;
+  const rows = old ? shown ? shown.people : [] : A.people;
+  $('owes').replaceChildren(...rows.map(p => {
+    const label = make('span', {}, nameTag(p.name), !old && !p.shown ? make('span', { className: 'soft', textContent: ' (hidden)' }) : null);
+    const row = make(old ? 'div' : 'button', { className: 'r' + (p.owes ? '' : ' zero') }, label, make('b', { textContent: money(p.owes) }));
+    if (!old) row.onclick = () => editPerson(p);
+    return make('li', {}, row);
+  }));
+  $('copyList').hidden = !rows.some(p => p.owes);
+  $('addPerson').hidden = old;
+  $('reopen').hidden = !old || !shown || shown.period !== S.period - 1;
+  $('listNote').textContent = old ? shown ? A.periods.length < 2 ? span(shown) + ', ' + money(total(shown.people)) + ' in total' : '' : 'No earlier periods yet.' : rows.length ? 'Tap a name to rename it, hide it or reset its PIN.' : 'Nobody is on the list yet.';
+}
+
+function editPerson(p) {
+  ask({
+    title: p.name,
+    text: (p.coffees ? `Owes ${money(p.owes)} for ${count(p.coffees)} this period. ` : 'No coffees this period. ') + (p.pin ? '' : 'No PIN yet, they choose one on first use.'),
+    fields: [{ key: 'name', label: 'Name', value: p.name, max: 30 }],
+    ok: 'Save name',
+    extras: [
+      ...(p.pin ? [{ label: 'Reset PIN', async run() { const e = await adminDo({ do: 'person', id: p.id, resetPin: true }); if (!e) toast(`PIN reset. ${p.name} chooses a new one next time.`); return e; } }] : []),
+      { label: p.shown ? 'Hide from the list' : 'Show on the list', run: () => adminDo({ do: 'person', id: p.id, shown: !p.shown }) }
+    ],
+    run: name => name ? name === p.name ? null : adminDo({ do: 'person', id: p.id, name }) : 'name'
+  });
+}
+
+function openPrices() {
+  const field = (id, label, input) => make('label', { className: 'prow', htmlFor: id }, make('span', { textContent: label }), input);
+  const form = make('form', { id: 'prices' },
+    make('h2', { id: 'dlgTitle', textContent: 'Prices and sizes' }),
+    field('pGram', 'Price per gram (₪)', make('input', { id: 'pGram', value: S.price, inputMode: 'decimal', autocomplete: 'off' })),
+    make('div', { className: 'zrow zhead soft', 'aria-hidden': 'true' }, make('span', { textContent: 'Size' }), make('span', { textContent: 'Grams' }), make('span', { textContent: 'Costs', style: 'text-align:end' })),
+    make('div', { id: 'zrows' }, ...S.sizes.map(sizeRow)),
+    make('button', { id: 'addSize', type: 'button', className: 'link', style: 'justify-self:start', textContent: 'Add size', onclick() { const r = sizeRow(); $('zrows').append(r); costs(); r.firstChild.focus(); } }),
+    make('p', { className: 'soft', textContent: 'Coffees already logged keep their price.' }),
+    make('p', { id: 'pBad', className: 'bad', 'aria-live': 'polite' }),
+    make('button', { id: 'savePrices', className: 'main', textContent: 'Save prices' }),
+    make('button', { type: 'button', className: 'plain', textContent: 'Cancel', onclick: closeDialog }));
+  form.oninput = costs;
+  form.onsubmit = savePrices;
+  openDialog(true, form);
+  costs();
+}
+async function savePrices(e) {
+  e.preventDefault();
+  const sizes = [...$('zrows').children].map(r => ({ name: r.children[0].value.trim(), grams: num(r.children[1].value) }));
+  const price = num($('pGram').value), names = sizes.map(z => z.name.toLowerCase());
+  if (!(price > 0) || sizes.some(z => !z.name || !(z.grams > 0)) || new Set(names).size < names.length) { $('pBad').textContent = say('prices'); return; }
+  $('savePrices').style.opacity = .6;
+  let bad;
+  try { bad = await adminDo({ do: 'prices', price, sizes }); } catch { bad = 'offline'; }
+  $('savePrices').style.opacity = '';
+  if (bad) { $('pBad').textContent = say(bad); return; }
+  closeDialog();
+  toast('Prices saved. New coffees use them.');
+}
+let rowId = 0;
+function sizeRow(z) {
+  if (!z || z.name == null) z = { name: '', grams: '' };
+  const id = ++rowId;
+  const row = make('div', { className: 'zrow' },
+    make('input', { id: 'zn' + id, value: z.name, maxLength: 16, 'aria-label': 'Size name', autocomplete: 'off', dir: 'auto' }),
+    make('input', { id: 'zg' + id, value: z.grams, inputMode: 'decimal', 'aria-label': 'Grams', autocomplete: 'off' }),
+    make('span', { className: 'cost' }),
+    make('button', { type: 'button', className: 'icon', 'aria-label': 'Remove size', onclick() { if ($('zrows').children.length > 1) { row.remove(); costs(); } } }, svg('0 0 24 24', ['M6 6l12 12M18 6 6 18'])));
+  return row;
+}
+function costs() {
+  const price = num($('pGram').value);
+  const rows = [...$('zrows').children];
+  for (const r of rows) { const v = price * num(r.children[1].value); r.children[2].textContent = v > 0 ? money(cents(v)) : ''; r.children[3].style.visibility = rows.length > 1 ? '' : 'hidden'; }
+  $('addSize').hidden = rows.length >= 6;
+  $('pBad').textContent = '';
+}
+
+$('who').onclick = openMe;
+$('other').onclick = () => { pickFor = 'other'; view = 'pick'; render(); };
+$('pickBack').onclick = () => { view = 'home'; render(); };
+$('addMe').onclick = () => { if (S) addName(false); else { online = true; render(); sync(); } };
+$('openAdmin').onclick = openAdmin;
+$('adminBack').onclick = () => { view = me ? 'home' : 'pick'; render(); };
+$('segNow').onclick = () => { tab = 'now'; render(); };
+$('segOld').onclick = () => { tab = 'old'; render(); };
+$('periodPick').onchange = e => { oldPeriod = +e.target.value; render(); };
+$('addPerson').onclick = () => addName(true);
+$('newPeriod').onclick = () => ask({
+  title: 'Start a new period?',
+  text: `Everyone goes back to ₪0.00. The current totals, ${money(total(A.people))}, move to Previous so you can still collect them.`,
+  fields: [{ key: 'price', label: 'Price per gram (₪), if the beans changed', value: S.price, mode: 'decimal' }],
+  ok: 'Start new period',
+  cancel: 'Not now',
+  async run(text) {
+    const price = num(text);
+    if (!(price > 0)) return 'prices';
+    const closing = S.period;
+    const e = await adminDo({ do: 'newPeriod', period: closing, price });
+    if (!e && S.period > closing) { tab = 'old'; oldPeriod = closing; render(); toast('New period started. These are the totals to collect.'); }
+    return e;
+  }
+});
+$('reopen').onclick = () => ask({
+  title: 'Reopen this period?',
+  text: 'It becomes the current period again, together with any coffees logged since.',
+  ok: 'Reopen',
+  cancel: 'Not now',
+  async run() { const e = await adminDo({ do: 'reopen', period: S.period - 1 }); if (!e) { tab = 'now'; render(); } return e; }
+});
+$('copyList').onclick = async () => {
+  const p = tab === 'old' ? A.periods.find(x => x.period === oldPeriod) : { people: A.people };
+  const ok = await copyText(p.people.filter(x => x.owes).map(x => x.name + '\t' + x.owes.toFixed(2)).join('\n'));
+  toast(ok ? 'List copied. It pastes into a sheet as two columns.' : 'Copying is blocked here.');
+};
+$('openPrices').onclick = openPrices;
+$('invite').onclick = () => {
+  const link = location.href.split('#')[0] + '#' + code;
+  ask({
+    title: 'Invite people',
+    text: C.local ? 'Once the app is live, this gives you a link that lets anyone open it and add themselves.' : 'Anyone with this link can open the app and add themselves: ' + link,
+    ok: C.local ? 'OK' : 'Copy link',
+    cancel: 'Close',
+    async run() { if (!C.local) toast(await copyText(link) ? 'Link copied.' : 'Copying is blocked here.'); }
+  });
+};
+$('gateForm').onsubmit = e => {
+  e.preventDefault();
+  const v = $('gateCode').value.trim().toUpperCase();
+  if (!v) { $('gateBad').textContent = 'Enter the code first.'; return; }
+  code = v;
+  store.set('code', code);
+  $('gateBad').textContent = '';
+  view = '';
+  online = true;
+  render();
+  start();
+};
+$('gateCode').oninput = () => $('gateBad').textContent = '';
+$('dlg').onclick = e => {
+  const r = $('dlg').getBoundingClientRect();
+  if (e.target === $('dlg') && (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right)) closeDialog();
+};
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch {
+    const t = make('textarea', { value: text, style: 'position:fixed;top:0;opacity:0' });
+    ($('dlg').open ? $('dlg') : document.body).append(t);
+    t.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch {}
+    t.remove();
+    return ok;
+  }
+}
+
+async function start() {
+  await sync();
+  flush();
+  const p = S && !me && S.people.find(x => x.id === suggested);
+  suggested = '';
+  if (p && view === 'pick') signIn(p, 'Not me, show the list');
+}
+
+const [linkCode, linkMe] = decodeURIComponent(location.hash.slice(1)).split('.');
+if (me && !token) { suggested = me; me = ''; }
+if (C.local) { code = C.code; me = me || C.me || ''; token = token || C.token || ''; }
+else if (linkCode) {
+  if (linkCode.toUpperCase() !== code) { code = linkCode.toUpperCase(); store.set('code', code); }
+  if (linkMe && !me) suggested = linkMe;
+  if (me) setMe(me, token);
+}
+const ready = C.local || C.api;
+if (!code || !ready) view = 'gate';
+if (!ready) {
+  $('gateForm').querySelectorAll('label, input, button').forEach(e => e.hidden = true);
+  $('gateText').textContent = 'The app is not connected yet. Please check back soon.';
+}
+render();
+if (code && ready) start();
+
+const watchTally = new ResizeObserver(() => { if (view === 'home' && S) drawTally(guest ? [] : mine()); });
+watchTally.observe($('tallyBox'));
+addEventListener('online', () => {
+  if (!ready) return;
+  calls.forEach(stop => stop.abort());
+  setTimeout(() => { online = true; if (code) sync().then(flush); }, 100);
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || !code || view === 'gate') return;
+  if (flash && !(flash.until > Date.now())) flash = null;
+  if (Date.now() - lastSync > 20000) sync().then(flush);
+  else render();
+});
+}
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+</body>
+</html>

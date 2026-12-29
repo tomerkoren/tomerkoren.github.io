@@ -1,0 +1,1 @@
+window.COFFEE = { api: '' };
