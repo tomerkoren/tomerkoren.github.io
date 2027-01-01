@@ -1,4 +1,8 @@
 preprints:
+  - title: Revisiting Universal Online Convex Optimization
+    authors: [Wenhao Yang, Matan Schliserman, Peng Zhao, Tomer Koren, Lijun Zhang]
+    arxiv: "2612.49342"
+
   - title: Supervised Learning with Hidden Correspondences
     authors: [August Chen, Claudio Gentile, Haim Kaplan, Tomer Koren]
     arxiv: "2612.02241"
@@ -9,9 +13,7 @@ preprints:
 
   - title: 'A Few Experts Suffice: Near-Optimal (Private) Online Learning with Limited Subscriptions'
     authors: [Hilal Asi, Vitaly Feldman, Satyen Kale, Tomer Koren, Mihir Singhal, Kunal Talwar]
-    year: 2026
-    links:
-      pdf: 'https://github.com/sigact-stoc/stoc2027/releases/download/papers-2/1187.pdf'
+    arxiv: "2612.28113"
 
   - title: 'When Do Gradients Suffice? A Characterization of First-Order Convex Optimization'
     authors: [Noga Alon, Tomer Koren, Roi Livni, Shay Moran]
@@ -40,19 +42,16 @@ papers:
   - title: Near-Optimal Decentralized Stochastic Convex Optimization over Networks
     authors: [Nitai Kluger, Amit Attia, Tomer Koren]
     venue: NeurIPS 2026
-    status: to appear
     arxiv: "2606.04757"
 
   - title: 'Mirror Descent Beyond Euclidean Stability: An Exponential Separation in Initialization Sensitivity'
     authors: [Shira Vansover-Hager, Matan Schliserman, Ofir Schlisselberg, Tomer Koren]
     venue: NeurIPS 2026
-    status: to appear
     arxiv: "2606.11431"
 
   - title: 'Cost-Aware SGD: Theory and Applications to LLM Policy Optimization'
     authors: [Clara Mohri, Amir Globerson, Haim Kaplan, Tomer Koren, Yishay Mansour]
     venue: NeurIPS 2026
-    status: to appear
     arxiv: "2604.28020"
 
   - title: Optimal Learning from Label Proportions with General Loss Functions
